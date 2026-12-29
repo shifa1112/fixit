@@ -1,0 +1,60 @@
+/* FixIt theme: maintenance teal with a safety-amber accent */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #16302f;
+  --teal: #0f5e5a;
+  --teal-dark: #0a4441;
+  --amber: #f2a93b;
+  --bg: #eef3f2;
+  --line: #cfdcda;
+  --danger: #b42318;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Barlow, system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 1.25rem; }
+h1 { margin: 0; font-size: 2rem; font-weight: 700; }
+h2 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 600; }
+h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+
+/* Top bar */
+header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+  background: var(--teal-dark); color: #fff;
+  border-bottom: 5px solid var(--amber); border-radius: 10px;
+  padding: 0.9rem 1.25rem;
+}
+header h1 { margin-right: auto; }
+
+/* Login and register screen */
+main:not(:has(header)) { max-width: 420px; padding-top: 10vh; text-align: center; }
+main:not(:has(header)) > h1 { color: var(--teal); font-size: 2.75rem; }
+main:not(:has(header)) form { text-align: left; border-top: 5px solid var(--amber); }
+main:not(:has(header)) > button { background: none; color: var(--teal); text-decoration: underline; }
+
+form, article {
+  display: flex; flex-direction: column; gap: 0.75rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 1.25rem; margin: 1rem 0;
+}
+article { border-left: 5px solid var(--teal); gap: 0.4rem; }
+article p { margin: 0; }
+article small { color: #52706d; text-transform: capitalize; }
+article strong { align-self: flex-start; background: #fdebc8; color: #6b4300; border-radius: 999px; padding: 0.15rem 0.8rem; font-weight: 600; }
+article select { align-self: flex-start; }
+
+input, textarea, select {
+  font: inherit; color: inherit; background: #fff;
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.65rem 0.75rem;
+}
+textarea { min-height: 90px; resize: vertical; }
+
+button { font: inherit; font-weight: 600; background: var(--teal); color: #fff; border: 0; border-radius: 8px; padding: 0.65rem 1.1rem; cursor: pointer; }
+button:hover { background: var(--teal-dark); }
+header button { background: var(--amber); color: var(--ink); }
+header button:hover { background: #ffc05c; }
+button:disabled { opacity: 0.6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.error { margin: 0; color: var(--danger); background: #fdecea; border-radius: 8px; padding: 0.6rem 0.75rem; }
