@@ -3,6 +3,7 @@ import { api } from './api';
 import AuthForm from './components/AuthForm';
 import ComplaintForm from './components/ComplaintForm';
 import ComplaintList from './components/ComplaintList';
+import Dashboard from './components/Dashboard';
 
 // sessionStorage keeps the user logged in after a page refresh
 const savedSession = () => JSON.parse(sessionStorage.getItem('fixit') || 'null');
@@ -12,6 +13,7 @@ export default function App() {
   const [complaints, setComplaints] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [tab, setTab] = useState('Dashboard');
 
   function saveSession(data) {
     sessionStorage.setItem('fixit', JSON.stringify(data));
@@ -22,6 +24,7 @@ export default function App() {
     sessionStorage.removeItem('fixit');
     setSession(null);
     setComplaints([]);
+    setTab('Dashboard');
   }, []);
 
   const loadComplaints = useCallback(async () => {
@@ -46,6 +49,15 @@ export default function App() {
 
   const isAdmin = session.user.role === 'admin';
 
+  const tabs = isAdmin
+    ? ['Dashboard', 'Complaints']
+    : ['Dashboard', 'New complaint', 'Complaints'];
+
+  function handleCreated() {
+    loadComplaints();
+    setTab('Complaints');
+  }
+
   return (
     <main>
       <header>
@@ -54,16 +66,27 @@ export default function App() {
         <button onClick={logout}>Log out</button>
       </header>
 
-      {!isAdmin && <ComplaintForm token={session.token} onCreated={loadComplaints} />}
+      <nav>
+        {tabs.map((name) => (
+          <button key={name} className={tab === name ? 'active' : ''} onClick={() => setTab(name)}>
+            {name}
+          </button>
+        ))}
+      </nav>
 
       {error && <p className="error">{error}</p>}
       {loading && <p>Loading...</p>}
-      <ComplaintList
-        complaints={complaints}
-        isAdmin={isAdmin}
-        token={session.token}
-        onChanged={loadComplaints}
-      />
+
+      {tab === 'Dashboard' && <Dashboard complaints={complaints} />}
+      {tab === 'New complaint' && <ComplaintForm token={session.token} onCreated={handleCreated} />}
+      {tab === 'Complaints' && (
+        <ComplaintList
+          complaints={complaints}
+          isAdmin={isAdmin}
+          token={session.token}
+          onChanged={loadComplaints}
+        />
+      )}
     </main>
   );
 }
