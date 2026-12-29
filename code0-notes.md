@@ -14,3 +14,7 @@ What I checked: Rejected two wrong server.js edits, fixed server.js, and tested 
 Changes after review: Added role and an 8-character minimum, with help from another AI assistant.
 Outcome: Register 201, duplicate email 409, login 200, wrong password 401.
 
+## Task 3: Build Complaint APIs
+Outcome: Create 201, duplicate 409, resident status change 403, admin status change 200, admin list 200.
+Known limitation: the duplicate check treats "Block A" and "block a" as different places.
+
