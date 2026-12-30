@@ -4,6 +4,16 @@ function badRequest(res, message) {
   return res.status(400).json({ message });
 }
 
+// Match a location ignoring case and extra/trailing spaces
+function locationRegex(location) {
+  const normalized = location.trim().replace(/\s+/g, ' ');
+  const escaped = normalized
+    .split(' ')
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('\\s+');
+  return new RegExp(`^\\s*${escaped}\\s*$`, 'i');
+}
+
 // POST /api/complaints - resident creates a complaint
 async function createComplaint(req, res) {
   const { title, description, category, location, priority } = req.body || {};
@@ -24,11 +34,11 @@ async function createComplaint(req, res) {
     return badRequest(res, 'Priority must be one of: low, medium, high');
   }
 
-  // Duplicate check: unresolved complaints with same category and location
+  // Duplicate check: unresolved complaints with same category and location (case-insensitive, ignore extra spaces)
   // Returns no personal details about any existing complaint
   const existing = await Complaint.findOne({
     category,
-    location: location.trim(),
+    location: locationRegex(location),
     status: { $ne: 'resolved' },
   });
 
@@ -104,6 +114,23 @@ async function updateStatus(req, res) {
 
   if (!complaint) {
     return res.status(404).json({ message: 'Complaint not found' });
+  }
+
+  // Reopening a resolved complaint is blocked when another unresolved
+  // complaint has the same category and (normalized) location.
+  if (complaint.status === 'resolved' && status !== 'resolved') {
+    const conflict = await Complaint.findOne({
+      _id: { $ne: complaint._id },
+      category: complaint.category,
+      location: locationRegex(complaint.location),
+      status: { $ne: 'resolved' },
+    });
+    if (conflict) {
+      return res.status(409).json({
+        message:
+          'Cannot reopen: an unresolved complaint with the same category and location already exists',
+      });
+    }
   }
 
   complaint.status = status;

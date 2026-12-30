@@ -13,6 +13,7 @@ export default function ComplaintList({ complaints, isAdmin, token, onChanged })
   ));
 
   async function changeStatus(id, status) {
+    if (!window.confirm(`Change status to "${LABELS[status]}"?`)) return;
     setError('');
     try {
       await api(`/complaints/${id}/status`, { method: 'PATCH', body: { status }, token });

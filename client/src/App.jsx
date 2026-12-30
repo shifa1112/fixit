@@ -6,7 +6,16 @@ import ComplaintList from './components/ComplaintList';
 import Dashboard from './components/Dashboard';
 
 // sessionStorage keeps the user logged in after a page refresh
-const savedSession = () => JSON.parse(sessionStorage.getItem('fixit') || 'null');
+const savedSession = () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('fixit') || 'null');
+    if (!saved || typeof saved !== 'object') return null;
+    return saved;
+  } catch {
+    sessionStorage.removeItem('fixit');
+    return null;
+  }
+};
 
 export default function App() {
   const [session, setSession] = useState(savedSession);

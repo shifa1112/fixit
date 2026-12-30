@@ -18,8 +18,9 @@ Outcome: Register 201, duplicate email 409, login 200, wrong password 401.
 Outcome: Create 201, duplicate 409, resident status change 403, admin status change 200, admin list 200.
 Known limitation: the duplicate check treats "Block A" and "block a" as different places.
 
-## Frontend testing
-React screens written with referance design from pintrest.
-Tested: register, login, new complaint, duplicate warning, admin status change, filter.
-outcome: everything work perfectly.
+# Task 4: Review and fixes
+Asked: Review client/src, apply its suggestions and fix the duplicate check.
+How it helped: Added a session check, request timeout, error handling, status confirmation, and a case and space insensitive duplicate check.
+What I checked: Rejected faulty api.js and reopen-check versions..
 
+Known limitation: two identical complaints sent at exactly the same moment could both be saved.

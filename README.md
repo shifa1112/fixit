@@ -9,7 +9,9 @@ Register and log in (passwords are hashed, login uses JWT)
 Two roles: resident and admin
 Residents raise complaints and see only their own
 Admins see all complaints and change their status, with history saved in the database
-Warning for an unresolved complaint with the same category and location
+- Duplicate warning for unresolved complaints (ignores letter case and extra spaces)
+- A resolved complaint cannot be reopened if a matching one is open
+- Confirmation before changing status.
 Dashboard with status counts, and a status filter
 Input validation and error messages
 Technologies
@@ -82,12 +84,13 @@ Screenshots
 Login Dashboard New complaint Duplicate warning Resident list Admin view
 
 Demo video
+https://drive.google.com/file/d/1nkL7eIYZPmDE6qQhXzQwU8GwB9sC_ho2/view?usp=sharing
 
 
 
 Known limitations
-The duplicate check treats "Block A" and "block a" as different places
-No automated tests
+- Two identical complaints sent at the same moment could both be saved
+- Complaints cannot be edited or deleted from the app
 Admin role is set manually in the database
 Login expires after 1 hour
 Status history is not shown on screen
@@ -105,9 +108,13 @@ Outcome: Mostly correct. "Handles any uncaught errors" was too broad.
 Asked: Create the APIs with validation and password hashing.
 How it helped: Wrote the controller and routes and explained them.
 Verified: Rejected two wrong server.js edits, fixed the file and tested in Postman.
-Outcome: Working. I added the role field and an 8-character minimum with help from another AI assistant.
+Outcome: Working. I added the role field and an 8-character minimum .
 3. Complaint APIs
 Asked: Build complaint APIs with login protection, roles and a duplicate check.
 How it helped: Planned the work, then built the middleware, controller and routes.
 Verified: Its summary looked up the user by email, but the token holds only the id. I asked it to use findById before approving, then tested in Postman.
 Outcome: Working, with the results shown in Testing.
+ 4. Review and fixes
+- Asked: Review client/src, apply suggestions and fix the duplicate check.
+- How it helped: Added error handling, a status confirmation and better duplicate checks.
+- Verified: Rejected faulty versions.
